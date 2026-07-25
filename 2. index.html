@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akademi Shinobi MA Banii Salim - Portal Pembelajaran & Portofolio Sensei</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        konoha: {
+                            DEFAULT: '#f97316',
+                            dark: '#ea580c',
+                            light: '#fb923c'
+                        },
+                        chakra: {
+                            DEFAULT: '#06b6d4',
+                            dark: '#0891b2',
+                            light: '#67e8f9'
+                        },
+                        anbu: {
+                            DEFAULT: '#10b981',
+                            dark: '#059669',
+                            light: '#34d399'
+                        },
+                        ninja: {
+                            base: '#0b0f19',  
+                            card: '#151d30',  
+                            border: '#2a364f' 
+                        }
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 2s infinite',
+                        'spin-slow': 'spin 12s linear infinite',
+                        'shuriken-spin': 'spin 1s ease-in-out',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '0.4', transform: 'scale(1)' },
+                            '50%': { opacity: '0.8', transform: 'scale(1.05)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-ninja { font-family: 'Permanent Marker', cursive; }
+        
+        /* Glassmorphism Effect */
+        .glass-card {
+            background: rgba(21, 29, 48, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card:hover {
+            box-shadow: 0 0 25px rgba(249, 115, 22, 0.15);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f97316;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-ninja-base text-slate-100 min-h-screen flex flex-col selection:bg-konoha selection:text-white overflow-x-hidden">
+
+    <!-- Efek Background Aura Chakra Moving -->
+    <div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-konoha/15 rounded-full blur-[120px] animate-pulse-glow"></div>
+        <div class="absolute top-1/2 -right-40 w-96 h-96 bg-chakra/15 rounded-full blur-[120px] animate-pulse-glow" style="animation-delay: 1s;"></div>
+        <div class="absolute -bottom-40 left-1/3 w-96 h-96 bg-anbu/10 rounded-full blur-[120px] animate-pulse-glow" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- A. HEADER & NAVIGASI -->
+    <!-- ========================================================================= -->
+    <header class="sticky top-0 z-50 glass-card border-b border-ninja-border/50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo / Branding -->
+                <div class="flex items-center gap-3">
+                    <div class="relative w-12 h-12 rounded-xl bg-gradient-to-br from-konoha via-amber-500 to-chakra p-0.5 shadow-lg shadow-konoha/20">
+                        <div class="w-full h-full bg-ninja-base rounded-[10px] flex items-center justify-center">
+                            <i class="fa-solid fa-scroll text-xl text-konoha animate-bounce"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold tracking-wider text-white flex items-center gap-2">
+                            AKADEMI <span class="text-konoha font-ninja">SHINOBI</span>
+                        </h1>
+                        <p class="text-[11px] text-slate-400 font-medium">MA Banii Salim &bull; Sensei Zein Fudhail AlVhito</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-1">
+                    <a href="#beranda" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition-all flex items-center gap-2"><i class="fa-solid fa-torii-gate text-konoha"></i> Beranda</a>
+                    <a href="#presensi" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition-all flex items-center gap-2"><i class="fa-solid fa-stamp text-chakra"></i> Absensi</a>
+                    <a href="#materi" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition-all flex items-center gap-2"><i class="fa-solid fa-scroll text-konoha"></i> Gulungan Materi</a>
+                    <a href="#misi" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition-all flex items-center gap-2"><i class="fa-solid fa-shuriken text-anbu group-hover:rotate-180 transition-transform"></i> Misi Ninja</a>
+                    <a href="#ichiraku" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition-all flex items-center gap-2"><i class="fa-solid fa-bowl-food text-amber-400"></i> Kedai Ichiraku</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="p-2.5 rounded-xl bg-ninja-card text-slate-300 hover:text-white border border-ninja-border">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-ninja-card border-b border-ninja-border px-4 pt-2 pb-4 space-y-2">
+            <a href="#beranda" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-konoha"><i class="fa-solid fa-torii-gate w-6 text-konoha"></i> Beranda</a>
+            <a href="#presensi" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-chakra"><i class="fa-solid fa-stamp w-6 text-chakra"></i> Absensi Registrasi</a>
+            <a href="#materi" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-konoha"><i class="fa-solid fa-scroll w-6 text-konoha"></i> Gulungan Materi</a>
+            <a href="#misi" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-anbu"><i class="fa-solid fa-shuriken w-6 text-anbu"></i> Misi Ninja (LKPD)</a>
+            <a href="#ichiraku" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-amber-400"><i class="fa-solid fa-bowl-food w-6 text-amber-400"></i> Kedai Ichiraku</a>
+        </div>
+    </header>
+
+    <main class="flex-grow space-y-24 pb-20">
+
+        <!-- ========================================================================= -->
+        <!-- B. HERO SECTION -->
+        <!-- ========================================================================= -->
+        <section id="beranda" class="relative pt-12 lg:pt-16 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Left Column -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-konoha/10 border border-konoha/30 text-konoha text-xs font-bold tracking-wide animate-pulse">
+                            <i class="fa-solid fa-fire text-konoha"></i> AKADEMI SHINOBI MA BANII SALIM
+                        </div>
+                        
+                        <h2 class="text-4xl sm:text-6xl font-extrabold text-white leading-tight">
+                            Kuasai <span class="text-transparent bg-clip-text bg-gradient-to-r from-konoha via-amber-400 to-chakra font-ninja">Tiga Elemen Jutsu</span> Keilmuan!
+                        </h2>
+                        
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                            Selamat Datang di Portal Pembelajaran MA Banii Salim. Tempat para ninja muda menempa kekuatan intelektual dalam menguasai reaksi **Kimia**, mengurai garis waktu **Sejarah**, dan memahami kebudayaan **Antropologi**.
+                        </p>
+                        
+                        <!-- CTA Buttons -->
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-4">
+                            <a href="#presensi" class="px-7 py-4 rounded-2xl bg-gradient-to-r from-konoha via-amber-500 to-konoha text-white font-bold text-sm shadow-xl shadow-konoha/25 hover:scale-105 active:scale-95 transition-all flex items-center gap-3">
+                                <i class="fa-solid fa-file-pen text-lg"></i> Isi Absensi Ninja
+                            </a>
+                            <a href="https://drive.google.com/drive/folders/1cmmKkdj2wbLSFx3ijx1gNR74QkjNGWNG" target="_blank" class="px-7 py-4 rounded-2xl glass-card text-slate-200 hover:text-white hover:border-chakra/50 font-bold text-sm transition-all flex items-center gap-3">
+                                <i class="fa-brands fa-google-drive text-chakra text-lg"></i> Access Drive Utama
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Card Profile Sensei dengan Foto Asli -->
+                    <div class="lg:col-span-5 animate-float">
+                        <div class="relative group">
+                            <div class="absolute -inset-1 bg-gradient-to-r from-konoha via-chakra to-anbu rounded-3xl blur-lg opacity-40 group-hover:opacity-80 transition duration-500"></div>
+                            <div class="relative glass-card border border-ninja-border rounded-3xl p-6 sm:p-8 space-y-6">
+                                <div class="flex items-center gap-5">
+                                    <div class="relative">
+                                        <!-- Bingkai Foto Sensei -->
+                                        <div class="w-20 h-20 rounded-2xl bg-gradient-to-tr from-konoha to-amber-500 p-1">
+                                            <div class="w-full h-full bg-slate-900 rounded-xl flex items-center justify-center overflow-hidden">
+                                                <!-- FOTO ASLI SENSEI -->
+                                                <img src="https://i.postimg.cc/W4LcywR0/1774452570006.jpg" alt="Sensei Zein Fudhail" class="w-full h-full object-cover rounded-xl">
+                                            </div>
+                                        </div>
+                                        <span class="absolute -bottom-2 -right-2 bg-chakra text-ninja-base text-[10px] font-black px-2 py-0.5 rounded-md shadow">JONIN</span>
+                                    </div>
+                                    <div>
+                                        <span class="text-[10px] font-bold text-konoha uppercase tracking-widest">GURU / SENSEI</span>
+                                        <h3 class="text-xl font-extrabold text-white">Zein Fudhail AlVhito</h3>
+                                        <p class="text-xs text-slate-400 mt-1"><i class="fa-solid fa-shield-halved text-anbu mr-1"></i> Pengampu 3 Elemen Jutsu</p>
+                                    </div>
+                                </div>
+
+                                <div class="border-t border-ninja-border/60 pt-4 space-y-2 text-xs text-slate-300">
+                                    <div class="flex justify-between py-1">
+                                        <span class="text-slate-400"><i class="fa-solid fa-school mr-1.5 text-konoha"></i> Sekolah:</span>
+                                        <span class="font-bold text-white">MA Banii Salim</span>
+                                    </div>
+                                    <div class="flex justify-between py-1">
+                                        <span class="text-slate-400"><i class="fa-solid fa-book-open mr-1.5 text-chakra"></i> Spesialisasi:</span>
+                                        <span class="font-bold text-white">Kimia, Sejarah, Antropologi</span>
+                                    </div>
+                                </div>
+
+                                <blockquote class="bg-slate-900/80 p-4 rounded-2xl border-l-4 border-konoha text-xs italic text-slate-300 leading-relaxed">
+                                    "Pendidikan adalah fondasi nindo. Tidak ada jalan pintas untuk menjadi penguasa ilmu pengetahuan!"
+                                </blockquote>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Live Counter Stats Section -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16">
+                    <div class="glass-card p-5 rounded-2xl border border-ninja-border text-center hover:border-konoha/40 transition-all">
+                        <i class="fa-solid fa-users text-2xl text-konoha mb-2"></i>
+                        <h4 class="text-2xl font-black text-white">100+</h4>
+                        <p class="text-[11px] text-slate-400 font-medium">Siswa Shinobi</p>
+                    </div>
+                    <div class="glass-card p-5 rounded-2xl border border-ninja-border text-center hover:border-chakra/40 transition-all">
+                        <i class="fa-solid fa-scroll text-2xl text-chakra mb-2"></i>
+                        <h4 class="text-2xl font-black text-white">3 Kelas</h4>
+                        <p class="text-[11px] text-slate-400 font-medium">X, XI, & XII</p>
+                    </div>
+                    <div class="glass-card p-5 rounded-2xl border border-ninja-border text-center hover:border-anbu/40 transition-all">
+                        <i class="fa-solid fa-flask text-2xl text-anbu mb-2"></i>
+                        <h4 class="text-2xl font-black text-white">3 Jutsu</h4>
+                        <p class="text-[11px] text-slate-400 font-medium">Kimia, Sejarah, Antropologi</p>
+                    </div>
+                    <div class="glass-card p-5 rounded-2xl border border-ninja-border text-center hover:border-amber-400/40 transition-all">
+                        <i class="fa-solid fa-award text-2xl text-amber-400 mb-2"></i>
+                        <h4 class="text-2xl font-black text-white">100%</h4>
+                        <p class="text-[11px] text-slate-400 font-medium">Semangat Membara</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- C. PRESENSI SHINOBI -->
+        <!-- ========================================================================= -->
+        <section id="presensi" class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="glass-card border-2 border-chakra/30 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-chakra via-konoha to-chakra"></div>
+                
+                <div class="text-center max-w-xl mx-auto mb-8">
+                    <span class="px-3 py-1 bg-chakra/10 text-chakra text-xs font-bold rounded-full uppercase border border-chakra/20"><i class="fa-solid fa-stamp mr-1"></i> Presensi MA Banii Salim</span>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-3 font-ninja">Absensi Gulungan Registrasi</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Catat kehadiranmu dalam buku registrasi resmi desa sebelum memulai latihan jutsu harian.</p>
+                </div>
+
+                <form id="presensi-form" onsubmit="handlePresensi(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-xs font-semibold text-slate-300 block">Nama Lengkap Siswa <span class="text-konoha">*</span></label>
+                            <input type="text" id="presensi-nama" required placeholder="Contoh: Uzumaki Naruto" 
+                                class="w-full bg-slate-900/90 border border-ninja-border rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-chakra transition-colors">
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-xs font-semibold text-slate-300 block">NISN / ID Ninja <span class="text-konoha">*</span></label>
+                            <input type="text" id="presensi-nisn" required placeholder="Contoh: 0051234567" 
+                                class="w-full bg-slate-900/90 border border-ninja-border rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-chakra transition-colors">
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-xs font-semibold text-slate-300 block">Kelas / Tim Ninja <span class="text-konoha">*</span></label>
+                            <select id="presensi-kelas" required class="w-full bg-slate-900/90 border border-ninja-border rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-chakra transition-colors">
+                                <option value="" disabled selected>-- Pilih Tim Ninja --</option>
+                                <option value="Tim X">Tim X (Kelas X)</option>
+                                <option value="Tim XI">Tim XI (Kelas XI)</option>
+                                <option value="Tim XII">Tim XII (Kelas XII)</option>
+                            </select>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-xs font-semibold text-slate-300 block">Elemen Mata Pelajaran <span class="text-konoha">*</span></label>
+                            <select id="presensi-mapel" required class="w-full bg-slate-900/90 border border-ninja-border rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-chakra transition-colors">
+                                <option value="" disabled selected>-- Pilih Elemen --</option>
+                                <option value="🧪 Kimia">🧪 Elemen Kimia</option>
+                                <option value="🏺 Sejarah">🏺 Arsip Sejarah</option>
+                                <option value="🗿 Antropologi">🗿 Studi Antropologi</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-xs font-semibold text-slate-300 block">Status Kehadiran <span class="text-konoha">*</span></label>
+                        <div class="grid grid-cols-3 gap-3 sm:gap-4">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="status" value="Hadir / Siap Bertugas" checked class="peer hidden">
+                                <div class="p-3 text-center rounded-xl bg-slate-900/90 border border-ninja-border text-slate-300 peer-checked:bg-anbu/20 peer-checked:border-anbu peer-checked:text-anbu font-medium text-xs transition-all">
+                                    <i class="fa-solid fa-check-circle mb-1 block text-base"></i> Siap Bertugas
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="status" value="Izin Remisi" class="peer hidden">
+                                <div class="p-3 text-center rounded-xl bg-slate-900/90 border border-ninja-border text-slate-300 peer-checked:bg-amber-500/20 peer-checked:border-amber-500 peer-checked:text-amber-400 font-medium text-xs transition-all">
+                                    <i class="fa-solid fa-envelope-open-text mb-1 block text-base"></i> Izin Misi
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="status" value="Sakit / Pemulihan" class="peer hidden">
+                                <div class="p-3 text-center rounded-xl bg-slate-900/90 border border-ninja-border text-slate-300 peer-checked:bg-rose-500/20 peer-checked:border-rose-500 peer-checked:text-rose-400 font-medium text-xs transition-all">
+                                    <i class="fa-solid fa-heart-pulse mb-1 block text-base"></i> Pemulihan
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-chakra via-cyan-600 to-chakra text-white font-bold text-sm sm:text-base shadow-lg shadow-chakra/20 hover:scale-[1.01] active:scale-95 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-fingerprint text-lg"></i> Cap Ibu Jari / Kirim Presensi
+                    </button>
+                </form>
+
+                <!-- Custom Toast Popup Notifikasi Absensi -->
+                <div id="toast-notif" class="hidden fixed bottom-10 right-10 z-50 glass-card border border-anbu/50 p-5 rounded-2xl shadow-2xl max-w-md animate-bounce">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-anbu/20 text-anbu flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <div>
+                            <h5 class="text-sm font-bold text-white">Presensi Berhasil Dicatat!</h5>
+                            <p id="toast-message" class="text-xs text-slate-300 mt-1 leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- D. GULUNGAN MATERI (PUSAT GOOGLE DRIVE) -->
+        <!-- ========================================================================= -->
+        <section id="materi" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="px-3 py-1 bg-konoha/10 text-konoha text-xs font-bold rounded-full uppercase border border-konoha/20"><i class="fa-solid fa-folder-open mr-1"></i> Google Drive Pusat</span>
+                    <h3 class="text-3xl font-extrabold text-white mt-2 font-ninja">Gulungan Jurus & Kitab Rahasia</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Unduh modul ajar dan rangkuman materi MA Banii Salim langsung dari Google Drive.</p>
+                </div>
+
+                <!-- Tab Interaktif Filter Kelas -->
+                <div class="flex flex-wrap gap-2 glass-card p-1.5 rounded-2xl border border-ninja-border">
+                    <button onclick="filterMateri('all')" class="tab-materi text-xs font-semibold px-4 py-2.5 rounded-xl bg-konoha text-white transition-all" data-tab="all">Semua Kelas</button>
+                    <button onclick="filterMateri('kelas-x')" class="tab-materi text-xs font-semibold px-4 py-2.5 rounded-xl text-slate-400 hover:text-white transition-all" data-tab="kelas-x">Kelas X</button>
+                    <button onclick="filterMateri('kelas-xi')" class="tab-materi text-xs font-semibold px-4 py-2.5 rounded-xl text-slate-400 hover:text-white transition-all" data-tab="kelas-xi">Kelas XI</button>
+                    <button onclick="filterMateri('kelas-xii')" class="tab-materi text-xs font-semibold px-4 py-2.5 rounded-xl text-slate-400 hover:text-white transition-all" data-tab="kelas-xii">Kelas XII</button>
+                </div>
+            </div>
+
+            <!-- Grid Cards Drive Materi -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- KELAS X DRIVE CARD -->
+                <div class="card-materi kelas-x glass-card border border-ninja-border hover:border-chakra/60 rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-start">
+                            <span class="px-3 py-1 rounded-full bg-chakra/10 text-chakra border border-chakra/20 text-xs font-bold">KELAS X SHINOBI</span>
+                            <i class="fa-brands fa-google-drive text-chakra text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-white leading-snug">🧪 🏺 Folder Materi Kelas X (Kimia & Sejarah)</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Pusat penyimpanan lengkap modul, LKPD, serta rangkuman materi Elemen Kimia dan Arsip Sejarah khusus tingkat Kelas X.
+                        </p>
+                    </div>
+                    <div class="pt-6 mt-4 border-t border-ninja-border/60">
+                        <a href="https://drive.google.com/drive/folders/1a9IlfM6jN8cDU1-modXtKp8H3q_kJ3Rv" target="_blank" class="w-full py-3 px-4 rounded-xl bg-chakra hover:bg-chakra-dark text-ninja-base font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-lg shadow-chakra/20">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Folder Drive Kelas X
+                        </a>
+                    </div>
+                </div>
+
+                <!-- KELAS XI DRIVE CARD -->
+                <div class="card-materi kelas-xi glass-card border border-ninja-border hover:border-konoha/60 rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-start">
+                            <span class="px-3 py-1 rounded-full bg-konoha/10 text-konoha border border-konoha/20 text-xs font-bold">KELAS XI SHINOBI</span>
+                            <i class="fa-brands fa-google-drive text-konoha text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-white leading-snug">🏺 🗿 Folder Materi Kelas XI (Sejarah & Antropologi)</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Arsip digital untuk pembelajaran Garis Waktu Sejarah serta Etnografi Studi Klan Antropologi tingkat Kelas XI.
+                        </p>
+                    </div>
+                    <div class="pt-6 mt-4 border-t border-ninja-border/60">
+                        <a href="https://drive.google.com/drive/folders/102LiFgcIPKOqOzNDRHE2DzDyciDAmZIp" target="_blank" class="w-full py-3 px-4 rounded-xl bg-konoha hover:bg-konoha-dark text-white font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-lg shadow-konoha/20">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Folder Drive Kelas XI
+                        </a>
+                    </div>
+                </div>
+
+                <!-- KELAS XII DRIVE CARD -->
+                <div class="card-materi kelas-xii glass-card border border-ninja-border hover:border-anbu/60 rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-start">
+                            <span class="px-3 py-1 rounded-full bg-anbu/10 text-anbu border border-anbu/20 text-xs font-bold">KELAS XII SHINOBI</span>
+                            <i class="fa-brands fa-google-drive text-anbu text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-white leading-snug">🏺 🗿 Folder Materi Kelas XII (Sejarah & Antropologi)</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Kumpulan modul tingkat lanjut untuk tingkat akhir Sejarah serta Kebudayaan Antropologi persiapan lulus Akademi.
+                        </p>
+                    </div>
+                    <div class="pt-6 mt-4 border-t border-ninja-border/60">
+                        <a href="https://drive.google.com/drive/folders/1V4I45TOSQIOixlISNywxPYtp0xeJfqnG" target="_blank" class="w-full py-3 px-4 rounded-xl bg-anbu hover:bg-anbu-dark text-ninja-base font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-lg shadow-anbu/20">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Folder Drive Kelas XII
+                        </a>
+                    </div>
+                </div>
+
+                <!-- KESELURUHAN DRIVE CARD -->
+                <div class="card-materi kelas-x kelas-xi kelas-xii glass-card border border-amber-500/40 hover:border-amber-400 rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-start">
+                            <span class="px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 text-xs font-bold">PUSAT UTAMA</span>
+                            <i class="fa-solid fa-box-archive text-amber-400 text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-white leading-snug">📜 Drive Utama Keseluruhan Materi</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Akses ke direktori pusat Google Drive MA Banii Salim yang berisi seluruh folder Kelas X, XI, dan XII untuk semua mata pelajaran.
+                        </p>
+                    </div>
+                    <div class="pt-6 mt-4 border-t border-ninja-border/60">
+                        <a href="https://drive.google.com/drive/folders/1cmmKkdj2wbLSFx3ijx1gNR74QkjNGWNG" target="_blank" class="w-full py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-ninja-base font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20">
+                            <i class="fa-solid fa-folder-tree"></i> Buka Utama Google Drive
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- E. MISI NINJA (LKPD & TUGAS) -->
+        <!-- ========================================================================= -->
+        <section id="misi" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="px-3 py-1 bg-anbu/10 text-anbu text-xs font-bold rounded-full uppercase border border-anbu/20"><i class="fa-solid fa-bullseye mr-1"></i> Board Tugas</span>
+                <h3 class="text-3xl font-extrabold text-white mt-2 font-ninja">Papan Misi Ninja (LKPD)</h3>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">Selesaikan misi tingkat D-Rank hingga C-Rank untuk menguji keahlian jutsu yang telah dipelajari.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                <!-- Misi 1 -->
+                <div class="glass-card border border-ninja-border hover:border-chakra/60 rounded-3xl p-6 flex flex-col justify-between transition-all group">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-400 font-bold text-xs border border-cyan-500/30">MISI C-RANK</span>
+                            <i class="fa-solid fa-shuriken text-slate-500 group-hover:text-chakra group-hover:rotate-180 transition-all duration-500 text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white">Lembar Misi Reaksi & Stoikiometri</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Unduh lembar kerja peserta didik untuk menghitung massa zat dan pereaksi pembatas pada Google Drive Kelas X.
+                        </p>
+                    </div>
+
+                    <div class="pt-6 mt-6 border-t border-ninja-border/60">
+                        <a href="https://drive.google.com/drive/folders/1a9IlfM6jN8cDU1-modXtKp8H3q_kJ3Rv" target="_blank" class="w-full py-3 px-4 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 font-semibold text-xs transition-all flex items-center justify-center gap-2 border border-slate-700">
+                            <i class="fa-solid fa-download"></i> Ambil File LKPD (Drive Kelas X)
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Misi 2 -->
+                <div class="glass-card border border-ninja-border hover:border-konoha/60 rounded-3xl p-6 flex flex-col justify-between transition-all group">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-400 font-bold text-xs border border-amber-500/30">MISI D-RANK</span>
+                            <i class="fa-solid fa-shuriken text-slate-500 group-hover:text-konoha group-hover:rotate-180 transition-all duration-500 text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white">Analisis Garis Waktu Peradaban</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Kerjakan lembar misi peta konsep kronologi peristiwa bersejarah pada folder khusus Kelas XI.
+                        </p>
+                    </div>
+
+                    <div class="pt-6 mt-6 border-t border-ninja-border/60">
+                        <a href="https://drive.google.com/drive/folders/102LiFgcIPKOqOzNDRHE2DzDyciDAmZIp" target="_blank" class="w-full py-3 px-4 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 font-semibold text-xs transition-all flex items-center justify-center gap-2 border border-slate-700">
+                            <i class="fa-solid fa-download"></i> Ambil File LKPD (Drive Kelas XI)
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Misi 3 -->
+                <div class="glass-card border border-ninja-border hover:border-anbu/60 rounded-3xl p-6 flex flex-col justify-between transition-all group">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold text-xs border border-emerald-500/30">MISI C-RANK</span>
+                            <i class="fa-solid fa-shuriken text-slate-500 group-hover:text-anbu group-hover:rotate-180 transition-all duration-500 text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white">Laporan Mini Etnografi Tradisi</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Susun laporan observasi budaya lokal berdasarkan panduan lembar kerja yang ada di folder Kelas XII.
+                        </p>
+                    </div>
+
+                    <div class="pt-6 mt-6 border-t border-ninja-border/60">
+                        <a href="https://drive.google.com/drive/folders/1V4I45TOSQIOixlISNywxPYtp0xeJfqnG" target="_blank" class="w-full py-3 px-4 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 font-semibold text-xs transition-all flex items-center justify-center gap-2 border border-slate-700">
+                            <i class="fa-solid fa-download"></i> Ambil File LKPD (Drive Kelas XII)
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- F. KEDAI CURHAT ICHIRAKU -->
+        <!-- ========================================================================= -->
+        <section id="ichiraku" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card border-2 border-amber-500/40 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    
+                    <div class="lg:col-span-7 space-y-6">
+                        <div>
+                            <span class="px-3 py-1 bg-amber-500/10 text-amber-400 text-xs font-bold rounded-full uppercase border border-amber-500/20"><i class="fa-solid fa-mug-hot mr-1"></i> Ruang Bimbingan & Konsultasi</span>
+                            <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-3 font-ninja">Kedai Curhat Ichiraku</h3>
+                            <p class="text-xs sm:text-sm text-slate-300 mt-1">Istirahat sejenak di Kedai Ichiraku. Tempat diskusi, curhat kesulitan belajar, atau bimbingan karir bersama **Zein Fudhail AlVhito Sensei**.</p>
+                        </div>
+
+                        <form onsubmit="sendToWhatsApp(event)" class="space-y-4">
+                            <div>
+                                <label class="text-xs font-semibold text-slate-300 block mb-1">Nama / Inisial Siswa</label>
+                                <input type="text" id="curhat-nama" placeholder="Contoh: Shinobi Rahasia / Naruto" required
+                                    class="w-full bg-slate-900/90 border border-ninja-border rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-amber-500 transition-colors">
+                            </div>
+
+                            <div>
+                                <label class="text-xs font-semibold text-slate-300 block mb-1">Topik Bimbingan / Curhat</label>
+                                <select id="curhat-topik" required class="w-full bg-slate-900/90 border border-ninja-border rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-amber-500 transition-colors">
+                                    <option value="Kesulitan Jutsu / Materi Pelajaran">Kesulitan Jutsu / Materi Pelajaran</option>
+                                    <option value="Bimbingan Karir & Studi Lanjut">Bimbingan Karir & Studi Lanjut</option>
+                                    <option value="Konsultasi Pribadi / Masalah Belajar">Konsultasi Pribadi / Masalah Belajar</option>
+                                    <option value="Lainnya">Lainnya</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="text-xs font-semibold text-slate-300 block mb-1">Pesan / Curhatan Kamu</label>
+                                <textarea id="curhat-pesan" rows="4" required placeholder="Tuliskan apa yang ingin kamu diskusikan..." 
+                                    class="w-full bg-slate-900/90 border border-ninja-border rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-amber-500 transition-colors"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-500 text-ninja-base font-extrabold text-sm shadow-xl shadow-amber-500/20 hover:scale-[1.01] active:scale-95 transition-all flex items-center justify-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-xl"></i> Kirim Pesan Langsung ke Sensei (WA)
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="bg-slate-900/80 border border-ninja-border p-6 rounded-2xl space-y-4">
+                            <div class="flex items-center gap-3 text-amber-400">
+                                <i class="fa-solid fa-clock text-2xl"></i>
+                                <div>
+                                    <h5 class="text-sm font-bold text-white">Jam Buka Kedai Konsultasi</h5>
+                                    <p class="text-xs text-slate-400">Senin - Jumat: 15.00 - 18.00 WIB</p>
+                                </div>
+                            </div>
+                            <hr class="border-ninja-border/60">
+                            <div class="flex items-center gap-3 text-chakra">
+                                <i class="fa-solid fa-user-shield text-2xl"></i>
+                                <div>
+                                    <h5 class="text-sm font-bold text-white">Jaminan Privasi Kerahasiaan</h5>
+                                    <p class="text-xs text-slate-400">Setiap cerita dan identitas siswa dijaga kerahasiaannya penuh oleh Sensei.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-gradient-to-tr from-konoha/20 to-amber-500/10 border border-konoha/30">
+                            <p class="text-sm italic text-slate-200 leading-relaxed font-ninja">
+                                "Aku tidak akan menarik kembali kata-kataku, karena itulah jalan ninjaku!"
+                            </p>
+                            <span class="block text-right text-xs font-bold text-konoha mt-3">- Uzumaki Naruto</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================================================= -->
+    <!-- G. FOOTER -->
+    <!-- ========================================================================= -->
+    <footer class="glass-card border-t border-ninja-border/60 py-10 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <h4 class="text-lg font-bold text-white mb-2">Akademi Shinobi MA Banii Salim</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Portal pembelajaran terintegrasi untuk mata pelajaran Kimia, Sejarah, dan Antropologi. Didesain khusus untuk menciptakan pengalaman belajar interaktif bagi siswa MA Banii Salim.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold text-white mb-2">Kontak Desa</h4>
+                    <ul class="text-xs text-slate-400 space-y-2">
+                        <li><i class="fa-solid fa-school mr-2 text-chakra"></i> MA Banii Salim</li>
+                        <li><i class="fa-solid fa-user-ninja mr-2 text-anbu"></i> Sensei Zein Fudhail AlVhito</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold text-white mb-2">Jam Kerja Akademi</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Senin - Jumat: 07.00 - 15.30 WIB<br>
+                        Sabtu & Minggu: Istirahat Latihan Ninja
+                    </p>
+                </div>
+            </div>
+
+            <div class="border-t border-ninja-border/60 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500">
+                <p>&copy; 2026 Akademi Shinobi MA Banii Salim. All Rights Reserved.</p>
+                <p class="mt-2 sm:mt-0 font-medium">Semangat Membara! Dibuat dengan <i class="fa-solid fa-heart text-rose-500 mx-1"></i> oleh <span class="text-slate-300">Zein Fudhail AlVhito Sensei</span>.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================================================= -->
+    <!-- JAVASCRIPT SYSTEM INTEGRATION -->
+    <!-- ========================================================================= -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Tab Filter Materi Berdasarkan Kelas
+        function filterMateri(category) {
+            const cards = document.querySelectorAll('.card-materi');
+            const buttons = document.querySelectorAll('.tab-materi');
+
+            buttons.forEach(btn => {
+                if (btn.getAttribute('data-tab') === category) {
+                    btn.className = 'tab-materi text-xs font-semibold px-4 py-2.5 rounded-xl bg-konoha text-white transition-all shadow-lg shadow-konoha/20';
+                } else {
+                    btn.className = 'tab-materi text-xs font-semibold px-4 py-2.5 rounded-xl text-slate-400 hover:text-white transition-all';
+                }
+            });
+
+            cards.forEach(card => {
+                if (category === 'all' || card.classList.contains(category)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 3. Handle Presensi Submission dengan Custom Toast Popup Notifikasi
+        function handlePresensi(event) {
+            event.preventDefault();
+            
+            const nama = document.getElementById('presensi-nama').value;
+            const nisn = document.getElementById('presensi-nisn').value;
+            const kelas = document.getElementById('presensi-kelas').value;
+            const mapel = document.getElementById('presensi-mapel').value;
+            const status = document.querySelector('input[name="status"]:checked').value;
+
+            // Tampilkan Toast Notifikasi
+            const toast = document.getElementById('toast-notif');
+            const toastMsg = document.getElementById('toast-message');
+            
+            toastMsg.innerHTML = `Terima kasih <b>${nama}</b> (${kelas})! Kehadiranmu pada materi <b>${mapel}</b> telah terrekam.`;
+            
+            toast.classList.remove('hidden');
+
+            // Sembunyikan otomatis setelah 5 detik
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 5000);
+
+            document.getElementById('presensi-form').reset();
+        }
+
+        // 4. WhatsApp Direct Integration
+        function sendToWhatsApp(event) {
+            event.preventDefault();
+
+            // Masukkan nomor WhatsApp Sensei di sini (Format 628xxxxxxxx)
+            const noWhatsApp = "6281234567890"; 
+
+            const nama = document.getElementById('curhat-nama').value;
+            const topik = document.getElementById('curhat-topik').value;
+            const pesan = document.getElementById('curhat-pesan').value;
+
+            const textWA = `Halo%20Sensei%20Zein%20Fudhail%20AlVhito,%20saya%20*${encodeURIComponent(nama)}*%20dari%20MA%20Banii%20Salim%20ingin%20berkonsultasi%20di%20Kedai%20Ichiraku.%0A%0A*Topik:*%20${encodeURIComponent(topik)}%0A*Pesan/Curhatan:*%20${encodeURIComponent(pesan)}`;
+
+            window.open(`https://wa.me/${noWhatsApp}?text=${textWA}`, '_blank');
+        }
+    </script>
+</body>
+</html>
